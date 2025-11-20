@@ -15,10 +15,6 @@ public class TransactionService {
     @Inject
     TransactionRepository repo;
 
-    // Simple business rules:
-    // - fee = amount * 0.005 for DEBIT, 0.002 for CREDIT
-    // - netAmount = amount - fee (for debit) or amount + fee (for credit)
-    // - statusDescription derived
     public TransactionEntity process(TransactionMessage msg) {
         TransactionEntity e = new TransactionEntity();
         e.transactionId = msg.getTransactionId();
